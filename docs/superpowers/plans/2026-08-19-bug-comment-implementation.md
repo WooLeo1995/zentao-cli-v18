@@ -1,20 +1,28 @@
 # Bug 纯备注兼容 Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **已由 2026-08-25 的官方源码复核纠正：** 本文后续历史步骤中的
+> `/api.php?m=action&f=comment...` 不能仅使用现有 v1 Token 调用，因为 ZenTao
+> 17.6 legacy API 入口还要求 `code` 与签名 `token`。当前实现契约以
+> [`../specs/2026-08-19-bug-comment-design.md`](../specs/2026-08-19-bug-comment-design.md)
+> 为准：使用 `/action-comment-bug-{id}.html`、表单正文、v1 `Token`、同源
+> `Referer`、禁止 Token 重定向和写后操作历史校验。以下内容仅保留为历史计划，不得直接执行。
 
-**Goal:** 让 CLI 与 MCP 复用现有 RESTful v1 Token，通过禅道 17.6 官方旧式 `action/comment` 接口为指定 Bug 新增纯 `Commented` 备注。
+**Goal:** 让 CLI 与 MCP 复用现有 RESTful v1 Token，通过禅道 17.6 Web action 接口为指定 Bug 新增纯 `Commented` 备注。
 
-**Architecture:** 在模块动作元数据中声明请求基址和请求体编码，由通用解析器完成 ID、请求体和非空校验，由通用执行器把传输元数据交给 API 客户端。API 客户端保留默认 RESTful v1 JSON 行为，仅对显式声明的 Bug `comment` 动作切换到服务器根地址和 URL 编码表单。
+**Architecture:** 在模块动作元数据中声明请求基址、请求体编码和 Web action 响应模式。通用解析器完成 ID、请求体和非空校验，客户端发送同源 Referer、禁止 Token 重定向并严格验证官方成功脚本；执行器通过写前 Bug 可见性/当前用户读取和写后 `Commented` 操作记录读取尽力确认结果。默认 RESTful v1 URL、JSON 编解码和响应数据行为保持不变。
 
 **Tech Stack:** TypeScript 5、Bun 1.3.14、Commander 13、Zod 4、MCP SDK 1.29、原生 `fetch`/`URLSearchParams`。
 
 ## Global Constraints
 
 - 兼容目标为禅道 17.6，认证必须复用现有 `POST /api.php/v1/tokens` 得到的 v1 Token。
-- 备注请求必须为 `POST <server>/api.php?m=action&f=comment&objectType=bug&objectID=<id>`。
-- 备注请求必须使用 `Token` 请求头和 `application/x-www-form-urlencoded` 请求体。
+- 备注请求必须为 `POST <server>/action-comment-bug-<id>.html`。
+- 备注请求必须使用 `Token` 请求头、同源 Referer 和 `application/x-www-form-urlencoded` 请求体。
+- 只发送 `comment`；纯文本备注不发送仅用于临时图片关联的 `uid`。
+- 只有官方 `parent.location.reload(true)` Web action 响应可判定为成功。
+- 最终成功还必须由写后 Bug 操作历史中唯一新增、内容一致且 actor 匹配的 `Commented` 记录确认。
 - 成功操作只能新增 `Commented` 记录，不得修改 Bug 状态、负责人或指派时间。
-- 未声明新传输元数据的现有动作必须继续使用 `<server>/api.php/v1`、`application/json` 和当前错误映射。
+- 未声明新传输元数据的现有动作必须继续使用 `<server>/api.php/v1` 和 `application/json`；所有显式 Token 请求统一拒绝自动重定向。
 - `comment` 缺失、为空或仅包含空白字符时，必须在网络请求发出前返回参数错误。
 - 不新增运行时依赖，不修改禅道服务端路由或源码，不扩展到其他业务对象。
 - 自动化测试不得连接或修改真实禅道数据；真实环境写入必须等待用户提供可写测试 Bug ID，并明确授权一次备注写入。

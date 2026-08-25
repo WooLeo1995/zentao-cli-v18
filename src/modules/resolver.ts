@@ -67,14 +67,10 @@ export function resolveModuleCommand(
     }
 
     for (const arg of extraArgs) {
-        const match = arg.match(/^--(\w[\w.-]*)=(.*)$/);
+        const match = arg.match(/^--(\w[\w.-]*)=([\s\S]*)$/);
         if (!match) continue;
         const key = match[1];
-        let value: unknown = match[2];
-        if (value === 'true') value = true;
-        else if (value === 'false') value = false;
-        else if (/^\d+$/.test(value as string)) value = Number(value);
-        params[key] = value;
+        params[key] = match[2];
     }
 
     // 解析操作 ID
@@ -167,7 +163,16 @@ export function resolveModuleCommand(
         }
         const schema = action.requestBody.schema as {
             required?: string[];
-            properties?: Record<string, {description: string, defaultValue: unknown, required?: boolean, type?: string, items?: {type: string}}>;
+            additionalProperties?: boolean;
+            properties?: Record<string, {
+                description: string;
+                defaultValue: unknown;
+                required?: boolean;
+                type?: string;
+                minLength?: number;
+                not?: {enum?: unknown[]};
+                items?: {type: string};
+            }>;
         };
         const getScopeID = (key: string) => {
             if (SCOPE_KEY_ORDER.includes(key as ScopeKey) && params[key] !== undefined) {
@@ -179,12 +184,45 @@ export function resolveModuleCommand(
             return undefined;
         };
         const requiredSet = new Set((schema.required ?? []) as string[]);
+        if (schema.additionalProperties === false) {
+            const allowed = new Set(Object.keys(schema.properties ?? {}));
+            const unknownKey = Object.keys(data as Record<string, unknown>)
+                .find((key) => !allowed.has(key));
+            if (unknownKey) {
+                throw new ZentaoError('E2009', {
+                    option: unknownKey,
+                    reason: '不支持该请求字段',
+                });
+            }
+        }
         Object.keys(schema.properties ?? {}).forEach(key => {
             const prop = schema.properties![key];
             let value = (data as Record<string, unknown>)[key] ?? params[key] ?? getScopeID(key) ?? prop.defaultValue;
             const required = prop.required ?? requiredSet.has(key);
             if (value === undefined && required) {
                 throw new ZentaoError('E2009', { option: key, reason: '必须提供参数值' });
+            }
+            if (prop.minLength !== undefined && value !== undefined) {
+                if (typeof value !== 'string') {
+                    throw new ZentaoError('E2010', {
+                        option: key,
+                        type: 'string',
+                        actualType: typeof value,
+                    });
+                }
+                const actualLength = value.trim().length;
+                if (actualLength < prop.minLength) {
+                    throw new ZentaoError('E2009', {
+                        option: key,
+                        reason: `长度不得少于 ${prop.minLength} 个非空白字符`,
+                    });
+                }
+            }
+            if (prop.not?.enum?.some((forbidden) => Object.is(value, forbidden))) {
+                throw new ZentaoError('E2009', {
+                    option: key,
+                    reason: '该值会被禅道视为空内容',
+                });
             }
             if (prop.type === 'number' || prop.type === 'integer') {
                 const actualType = typeof value;
@@ -336,5 +374,3 @@ export function extractPager(action: ModuleAction, response: Record<string, unkn
     }
     return undefined;
 }
-
-

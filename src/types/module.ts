@@ -1,4 +1,4 @@
-import type { Pager } from './api.js';
+import type { Pager, RequestBodyEncoding, RequestEndpointBase, RequestResponseType } from './api.js';
 import type { OutputFormat } from './config.js';
 
 export type ModuleActionType = 'list' | 'get' | 'create' | 'update' | 'delete' | 'action';
@@ -35,6 +35,9 @@ export interface ModuleAction {
   description?: string;
   method: ModuleActionMethod;
   path: string;
+  endpointBase?: RequestEndpointBase;
+  bodyEncoding?: RequestBodyEncoding;
+  responseType?: RequestResponseType;
   pathParams?: Record<string, string | Omit<ModuleActionParam, 'name'>>;
   params?: ModuleActionParam[];
   requestBody?: ModuleActionRequestBody;

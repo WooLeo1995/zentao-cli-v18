@@ -32,4 +32,30 @@ describe('registry', () => {
       }
     }
   });
+
+  it('registers the Bug comment action for the web form endpoint', () => {
+    const bug = MODULES.find((mod) => mod.name === 'bug');
+    const comment = bug?.actions.find((action) => action.name === 'comment');
+
+    expect(comment).toMatchObject({
+      name: 'comment',
+      type: 'action',
+      method: 'post',
+      path: '/action-comment-bug-{bugID}.html',
+      endpointBase: 'server',
+      bodyEncoding: 'form',
+      responseType: 'web-action',
+      pathParams: { bugID: 'Bug ID' },
+      requestBody: {
+        schema: {
+          required: ['comment'],
+          additionalProperties: false,
+          properties: {
+            comment: { type: 'string', minLength: 1, not: { enum: ['0'] } },
+          },
+        },
+      },
+      render: 'action',
+    });
+  });
 });

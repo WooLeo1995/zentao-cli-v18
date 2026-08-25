@@ -41,4 +41,17 @@ describe('config store', () => {
     expect(removeProfile(key)).toBe(true);
     expect(getAllProfiles()).toHaveLength(0);
   });
+
+  it('updates a profile token without switching the current profile', () => {
+    const first = buildProfile('https://zentao.example.com', 'first', 'old-token');
+    const second = buildProfile('https://zentao.example.com', 'second', 'second-token');
+    saveProfile(first);
+    saveProfile(second);
+
+    first.token = 'fresh-token';
+    saveProfile(first, { setCurrent: false });
+
+    expect(getCurrentProfile()?.account).toBe('second');
+    expect(getAllProfiles().find((profile) => profile.account === 'first')?.token).toBe('fresh-token');
+  });
 });

@@ -7,7 +7,7 @@
 ## 功能
 
 - 覆盖 18 个模块：产品、项目、执行、需求、Bug、任务、测试用例、测试单、产品计划、版本、发布、反馈、工单、用户、部门、待办、附件、项目集
-- 支持增删改查及状态流转（Bug 解决/关闭/激活，任务完成/关闭等）
+- 支持增删改查及状态流转（Bug 解决/关闭/激活/添加备注，任务完成/关闭等）
 - 数据过滤、排序、分页、模糊搜索、字段摘取
 - MCP 服务支持（供 AI 助手调用）
 - 内置 AI 技能（`zentao-cli`、`zentao-tour`）
@@ -50,6 +50,9 @@ zentao bug create --product=1 --title="登录失败" --openedBuild=trunk
 # 解决 Bug
 zentao bug resolve 42 --resolution=fixed
 
+# 给 Bug 添加纯文本备注
+zentao bug comment 42 --comment="复现信息已补充"
+
 # 查看帮助
 zentao help
 zentao bug help
@@ -75,7 +78,7 @@ zentao bug help
 | `project` | 项目 | CRUD |
 | `execution` | 执行/迭代 | CRUD |
 | `story` | 需求 | CRUD |
-| `bug` | Bug | CRUD + resolve/close/activate |
+| `bug` | Bug | CRUD + resolve/close/activate/comment |
 | `task` | 任务 | CRUD + finish/close |
 | `testcase` | 测试用例 | CRUD |
 | `testtask` | 测试单 | CRU |
@@ -156,6 +159,8 @@ zentao add-mcp claude-code
 | `ZENTAO_PASSWORD` | 密码 |
 | `ZENTAO_TOKEN` | 直接指定 Token |
 | `ZENTAO_CONFIG_FILE` | 自定义配置文件路径 |
+
+CLI 或 MCP 使用 `ZENTAO_PASSWORD` 登录时，如果服务端明确返回 Token 已失效，客户端会自动重新登录并保存新 Token。读操作会使用新 Token 重试一次；写操作会在发送前校验并恢复登录态，然后只发送一次，避免重复创建或重复备注。仅配置 `ZENTAO_TOKEN` 时无法自动刷新，非鉴权错误不会触发自动登录。
 
 
 ## 开发

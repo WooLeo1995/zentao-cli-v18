@@ -181,7 +181,7 @@ export const MODULES: ModuleDefinition[] = [
   {
     name: 'bug',
     display: 'Bug',
-    description: 'Bug管理，支持获取产品下的Bug列表、获取Bug详情、创建Bug、修改Bug、删除Bug、解决Bug、关闭Bug、激活Bug',
+    description: 'Bug管理，支持获取产品下的Bug列表、获取Bug详情、创建Bug、修改Bug、删除Bug、解决Bug、关闭Bug、激活Bug、添加Bug备注',
     actions: [
       {
         name: 'list', type: 'list', method: 'get', path: '/bugs',
@@ -232,6 +232,38 @@ export const MODULES: ModuleDefinition[] = [
       },
       { name: 'close', type: 'action', method: 'put', path: '/bugs/{bugID}/close', display: '关闭Bug', resultType: 'text', pathParams: { bugID: 'Bug ID' }, render: 'action' },
       { name: 'activate', type: 'action', method: 'put', path: '/bugs/{bugID}/activate', display: '激活Bug', resultType: 'text', pathParams: { bugID: 'Bug ID' }, render: 'action' },
+      {
+        name: 'comment',
+        type: 'action',
+        method: 'post',
+        path: '/action-comment-bug-{bugID}.html',
+        endpointBase: 'server',
+        bodyEncoding: 'form',
+        responseType: 'web-action',
+        display: '添加Bug备注',
+        description: '新增纯 Commented 备注，不修改Bug状态、负责人或指派时间',
+        resultType: 'object',
+        pathParams: { bugID: 'Bug ID' },
+        requestBody: {
+          type: 'object',
+          required: true,
+          schema: {
+            type: 'object',
+            required: ['comment'],
+            additionalProperties: false,
+            properties: {
+              comment: {
+                type: 'string',
+                minLength: 1,
+                not: { enum: ['0'] },
+                description: '非空备注内容',
+                required: true,
+              },
+            },
+          },
+        },
+        render: 'action',
+      },
     ],
   },
 
