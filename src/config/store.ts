@@ -84,13 +84,15 @@ export function findProfileByKey(key: string): Profile | undefined {
   );
 }
 
-export function saveProfile(profile: Profile): void {
+export function saveProfile(profile: Profile, options?: { setCurrent?: boolean }): void {
   const s = getStore();
   const profiles = (s.get('profiles') as Profile[] | undefined) ?? [];
   const idx = profiles.findIndex(p => p.account === profile.account && p.server === profile.server);
   if (idx >= 0) profiles[idx] = profile; else profiles.push(profile);
   s.set('profiles', profiles);
-  s.set('currentProfile', profileKey(profile.account, profile.server));
+  if (options?.setCurrent !== false) {
+    s.set('currentProfile', profileKey(profile.account, profile.server));
+  }
   enforcePermissions();
 }
 

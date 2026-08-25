@@ -9,7 +9,39 @@ export interface AuthContext {
   profile: Profile;
 }
 
-export async function ensureAuth(options?: { insecure?: boolean; timeout?: number }): Promise<AuthContext> {
+type AuthOptions = { insecure?: boolean; timeout?: number };
+
+function createAuthenticatedClient(profile: Profile, options?: AuthOptions): ZentaoClient {
+  const env = getEnvCredentials();
+  const envServer = env.url?.replace(/\/+$/, '');
+  const canRefresh = Boolean(
+    env.password
+    && env.account === profile.account
+    && envServer === profile.server,
+  );
+
+  return new ZentaoClient(profile.server, profile.token, {
+    ...options,
+    refreshToken: canRefresh
+      ? async () => {
+          const result = await login(profile.server, profile.account, env.password!, options);
+          const refreshed = buildProfile(
+            profile.server,
+            profile.account,
+            result.token,
+            profile.serverConfig,
+            result.user,
+            profile,
+          );
+          Object.assign(profile, refreshed);
+          saveProfile(profile, { setCurrent: false });
+          return result.token;
+        }
+      : undefined,
+  });
+}
+
+export async function ensureAuth(options?: AuthOptions): Promise<AuthContext> {
   const currentProfile = getCurrentProfile();
   if (currentProfile?.token) {
     const config = getProfileConfig(currentProfile);
@@ -20,7 +52,7 @@ export async function ensureAuth(options?: { insecure?: boolean; timeout?: numbe
     currentProfile.lastUsedTime = new Date().toISOString();
     saveProfile(currentProfile);
     return {
-      client: new ZentaoClient(currentProfile.server, currentProfile.token, clientOpts),
+      client: createAuthenticatedClient(currentProfile, clientOpts),
       profile: currentProfile,
     };
   }
@@ -33,14 +65,14 @@ export async function ensureAuth(options?: { insecure?: boolean; timeout?: numbe
       const existingProfile = getProfile(env.account, normalizedServer);
       const profile = buildProfile(env.url, env.account, env.token, undefined, undefined, existingProfile);
       saveProfile(profile);
-      return { client: new ZentaoClient(env.url, env.token, clientOpts), profile };
+      return { client: createAuthenticatedClient(profile, clientOpts), profile };
     }
     if (env.password) {
       const clientOpts = { insecure: options?.insecure, timeout: options?.timeout };
       const result = await login(env.url, env.account, env.password, clientOpts);
       const profile = buildProfile(env.url, env.account, result.token, undefined, result.user);
       saveProfile(profile);
-      return { client: new ZentaoClient(env.url, result.token, clientOpts), profile };
+      return { client: createAuthenticatedClient(profile, clientOpts), profile };
     }
   }
 

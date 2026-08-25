@@ -17,6 +17,7 @@ export const ERROR_CODES = {
   E2008: '禅道服务端返回错误（Url：{url}，Status：{status}），请查看详细错误信息：{serverResponse}',
   E2009: '选项 {option} 的值无效，{reason}',
   E2010: '选项 {option} 的值类型必须为 {type}，实际类型为 {actualType}',
+  E2011: '禅道返回了成功页面，但未能在 Bug 操作历史中确认新增备注；请先手动检查，勿直接重试',
   E3001: '`--pick` 指定的字段不存在',
   E3002: '`--filter` 表达式格式无效，请检查过滤条件格式',
   E3003: '`--sort` 表达式格式无效，请检查排序条件格式',
@@ -24,6 +25,7 @@ export const ERROR_CODES = {
   E4002: '当前未设置工作区，请通过 `zentao workspace set` 设置工作区',
   E5001: '请求超时，请检查网络连接或禅道服务是否正常',
   E5002: 'SSL/TLS 证书验证失败，请检查禅道服务地址是否正确',
+  E5003: '写操作传输中断或超时，结果未知（Url：{url}）；请先检查操作结果，勿直接重试',
 } as const;
 
 export type ErrorCode = keyof typeof ERROR_CODES;

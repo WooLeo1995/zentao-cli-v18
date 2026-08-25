@@ -1,5 +1,15 @@
 import type { ZentaoClient } from '../api/client.js';
-import type { ModuleDefinition, ModuleAction, ModuleActionType, Profile, ModuleActionName, ResolvedModuleCommand, UserConfig } from '../types/index.js';
+import type {
+    ModuleAction,
+    ModuleActionName,
+    ModuleActionResultRender,
+    ModuleActionType,
+    ModuleDefinition,
+    OutputFormat,
+    Profile,
+    ResolvedModuleCommand,
+    UserConfig,
+} from '../types/index.js';
 import { findAction, getAvailableActions, resolveModuleCommand } from '../modules/resolver.js';
 import { executeResolvedModuleCommand } from '../modules/executor.js';
 import { getProfileConfig } from '../config/store.js';
@@ -8,6 +18,7 @@ import type { ModuleActionOptions } from '../types/index.js';
 import { createInterface } from 'node:readline';
 import { renderError, renderObject } from '../utils/render.js';
 import { ZentaoError } from '../errors.js';
+import { moduleActionResultRenders } from '../modules/renders.js';
 
 
 /** JSON/raw 模式下跳过交互确认，便于脚本化调用 */
@@ -33,7 +44,7 @@ function splitNumericIds(value: unknown): string[] | undefined {
     if (ids.length <= 1 || !ids.every((id) => /^\d+$/.test(id))) {
         return undefined;
     }
-    return ids;
+    return [...new Set(ids.map((id) => String(Number(id))))];
 }
 
 function pickBatchIds(args: string[], options: ModuleActionOptions): { ids: string[]; args: string[] } | undefined {
@@ -48,6 +59,16 @@ function pickBatchIds(args: string[], options: ModuleActionOptions): { ids: stri
     }
 
     return undefined;
+}
+
+function resolveActionRenderer(
+    action: ModuleAction,
+    format: OutputFormat,
+): ModuleActionResultRender | undefined {
+    if (!action.render) return undefined;
+    if (typeof action.render === 'function') return action.render;
+    if (typeof action.render === 'string') return moduleActionResultRenders[action.render];
+    return action.render[format];
 }
 
 async function renderModuleExecution(
@@ -75,6 +96,15 @@ async function renderModuleExecution(
         });
         if (output) console.log(output);
         return;
+    }
+
+    if (format === 'markdown') {
+        const renderer = resolveActionRenderer(command.action, format);
+        if (renderer) {
+            const output = renderer(execution.data, format, command.action);
+            if (output) console.log(output);
+            return;
+        }
     }
 
     if (command.action.type === 'list') {

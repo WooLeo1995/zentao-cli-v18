@@ -2993,7 +2993,7 @@ var require_MouseEvent = __commonJS((exports, module) => {
 
 // node_modules/@mixmark-io/domino/lib/DOMException.js
 var require_DOMException = __commonJS((exports, module) => {
-  module.exports = DOMException2;
+  module.exports = DOMException;
   var INDEX_SIZE_ERR = 1;
   var HIERARCHY_REQUEST_ERR = 3;
   var WRONG_DOCUMENT_ERR = 4;
@@ -3098,18 +3098,18 @@ var require_DOMException = __commonJS((exports, module) => {
     INVALID_NODE_TYPE_ERR,
     DATA_CLONE_ERR
   };
-  function DOMException2(code) {
+  function DOMException(code) {
     Error.call(this);
     Error.captureStackTrace(this, this.constructor);
     this.code = code;
     this.message = messages[code];
     this.name = names[code];
   }
-  DOMException2.prototype.__proto__ = Error.prototype;
+  DOMException.prototype.__proto__ = Error.prototype;
   for (c in constants) {
     v = { value: constants[c] };
-    Object.defineProperty(DOMException2, c, v);
-    Object.defineProperty(DOMException2.prototype, c, v);
+    Object.defineProperty(DOMException, c, v);
+    Object.defineProperty(DOMException.prototype, c, v);
   }
   var v;
   var c;
@@ -3122,8 +3122,8 @@ var require_config = __commonJS((exports) => {
 
 // node_modules/@mixmark-io/domino/lib/utils.js
 var require_utils = __commonJS((exports) => {
-  var DOMException2 = require_DOMException();
-  var ERR = DOMException2;
+  var DOMException = require_DOMException();
+  var ERR = DOMException;
   var isApiWritable = require_config().isApiWritable;
   exports.NAMESPACE = {
     HTML: "http://www.w3.org/1999/xhtml",
@@ -3134,67 +3134,67 @@ var require_utils = __commonJS((exports) => {
     XLINK: "http://www.w3.org/1999/xlink"
   };
   exports.IndexSizeError = function() {
-    throw new DOMException2(ERR.INDEX_SIZE_ERR);
+    throw new DOMException(ERR.INDEX_SIZE_ERR);
   };
   exports.HierarchyRequestError = function() {
-    throw new DOMException2(ERR.HIERARCHY_REQUEST_ERR);
+    throw new DOMException(ERR.HIERARCHY_REQUEST_ERR);
   };
   exports.WrongDocumentError = function() {
-    throw new DOMException2(ERR.WRONG_DOCUMENT_ERR);
+    throw new DOMException(ERR.WRONG_DOCUMENT_ERR);
   };
   exports.InvalidCharacterError = function() {
-    throw new DOMException2(ERR.INVALID_CHARACTER_ERR);
+    throw new DOMException(ERR.INVALID_CHARACTER_ERR);
   };
   exports.NoModificationAllowedError = function() {
-    throw new DOMException2(ERR.NO_MODIFICATION_ALLOWED_ERR);
+    throw new DOMException(ERR.NO_MODIFICATION_ALLOWED_ERR);
   };
   exports.NotFoundError = function() {
-    throw new DOMException2(ERR.NOT_FOUND_ERR);
+    throw new DOMException(ERR.NOT_FOUND_ERR);
   };
   exports.NotSupportedError = function() {
-    throw new DOMException2(ERR.NOT_SUPPORTED_ERR);
+    throw new DOMException(ERR.NOT_SUPPORTED_ERR);
   };
   exports.InvalidStateError = function() {
-    throw new DOMException2(ERR.INVALID_STATE_ERR);
+    throw new DOMException(ERR.INVALID_STATE_ERR);
   };
   exports.SyntaxError = function() {
-    throw new DOMException2(ERR.SYNTAX_ERR);
+    throw new DOMException(ERR.SYNTAX_ERR);
   };
   exports.InvalidModificationError = function() {
-    throw new DOMException2(ERR.INVALID_MODIFICATION_ERR);
+    throw new DOMException(ERR.INVALID_MODIFICATION_ERR);
   };
   exports.NamespaceError = function() {
-    throw new DOMException2(ERR.NAMESPACE_ERR);
+    throw new DOMException(ERR.NAMESPACE_ERR);
   };
   exports.InvalidAccessError = function() {
-    throw new DOMException2(ERR.INVALID_ACCESS_ERR);
+    throw new DOMException(ERR.INVALID_ACCESS_ERR);
   };
   exports.TypeMismatchError = function() {
-    throw new DOMException2(ERR.TYPE_MISMATCH_ERR);
+    throw new DOMException(ERR.TYPE_MISMATCH_ERR);
   };
   exports.SecurityError = function() {
-    throw new DOMException2(ERR.SECURITY_ERR);
+    throw new DOMException(ERR.SECURITY_ERR);
   };
   exports.NetworkError = function() {
-    throw new DOMException2(ERR.NETWORK_ERR);
+    throw new DOMException(ERR.NETWORK_ERR);
   };
   exports.AbortError = function() {
-    throw new DOMException2(ERR.ABORT_ERR);
+    throw new DOMException(ERR.ABORT_ERR);
   };
   exports.UrlMismatchError = function() {
-    throw new DOMException2(ERR.URL_MISMATCH_ERR);
+    throw new DOMException(ERR.URL_MISMATCH_ERR);
   };
   exports.QuotaExceededError = function() {
-    throw new DOMException2(ERR.QUOTA_EXCEEDED_ERR);
+    throw new DOMException(ERR.QUOTA_EXCEEDED_ERR);
   };
   exports.TimeoutError = function() {
-    throw new DOMException2(ERR.TIMEOUT_ERR);
+    throw new DOMException(ERR.TIMEOUT_ERR);
   };
   exports.InvalidNodeTypeError = function() {
-    throw new DOMException2(ERR.INVALID_NODE_TYPE_ERR);
+    throw new DOMException(ERR.INVALID_NODE_TYPE_ERR);
   };
   exports.DataCloneError = function() {
-    throw new DOMException2(ERR.DATA_CLONE_ERR);
+    throw new DOMException(ERR.DATA_CLONE_ERR);
   };
   exports.nyi = function() {
     throw new Error("NotYetImplemented");
@@ -5631,7 +5631,7 @@ var require_Element = __commonJS((exports, module) => {
   var NodeList = require_NodeList();
   var NodeUtils = require_NodeUtils();
   var FilteredElementList = require_FilteredElementList();
-  var DOMException2 = require_DOMException();
+  var DOMException = require_DOMException();
   var DOMTokenList = require_DOMTokenList();
   var select = require_select();
   var ContainerNode = require_ContainerNode();
@@ -6074,7 +6074,7 @@ var require_Element = __commonJS((exports, module) => {
     } },
     setAttributeNode: { value: function setAttributeNode(attr) {
       if (attr.ownerElement !== null && attr.ownerElement !== this) {
-        throw new DOMException2(DOMException2.INUSE_ATTRIBUTE_ERR);
+        throw new DOMException(DOMException.INUSE_ATTRIBUTE_ERR);
       }
       var result = null;
       var oldAttrs = this._attrsByQName[attr.name];
@@ -6087,7 +6087,7 @@ var require_Element = __commonJS((exports, module) => {
         })) {
           return attr;
         } else if (attr.ownerElement !== null) {
-          throw new DOMException2(DOMException2.INUSE_ATTRIBUTE_ERR);
+          throw new DOMException(DOMException.INUSE_ATTRIBUTE_ERR);
         }
         oldAttrs.forEach(function(a) {
           this.removeAttributeNode(a);
@@ -6099,7 +6099,7 @@ var require_Element = __commonJS((exports, module) => {
     } },
     setAttributeNodeNS: { value: function setAttributeNodeNS(attr) {
       if (attr.ownerElement !== null) {
-        throw new DOMException2(DOMException2.INUSE_ATTRIBUTE_ERR);
+        throw new DOMException(DOMException.INUSE_ATTRIBUTE_ERR);
       }
       var ns = attr.namespaceURI;
       var key = (ns === null ? "" : ns) + "|" + attr.localName;
@@ -25968,13 +25968,15 @@ var ERROR_CODES = {
   E2008: "禅道服务端返回错误（Url：{url}，Status：{status}），请查看详细错误信息：{serverResponse}",
   E2009: "选项 {option} 的值无效，{reason}",
   E2010: "选项 {option} 的值类型必须为 {type}，实际类型为 {actualType}",
+  E2011: "禅道返回了成功页面，但未能在 Bug 操作历史中确认新增备注；请先手动检查，勿直接重试",
   E3001: "`--pick` 指定的字段不存在",
   E3002: "`--filter` 表达式格式无效，请检查过滤条件格式",
   E3003: "`--sort` 表达式格式无效，请检查排序条件格式",
   E4001: "未找到指定的工作区，请通过 `zentao workspace ls` 查看可用工作区",
   E4002: "当前未设置工作区，请通过 `zentao workspace set` 设置工作区",
   E5001: "请求超时，请检查网络连接或禅道服务是否正常",
-  E5002: "SSL/TLS 证书验证失败，请检查禅道服务地址是否正确"
+  E5002: "SSL/TLS 证书验证失败，请检查禅道服务地址是否正确",
+  E5003: "写操作传输中断或超时，结果未知（Url：{url}）；请先检查操作结果，勿直接重试"
 };
 
 class ZentaoError extends Error {
@@ -26004,20 +26006,110 @@ function formatError(error, format) {
 }
 
 // src/api/client.ts
+var WEB_ACTION_SUCCESS = /^\uFEFF?\s*<html><meta\s+charset=["']utf-8["']\s*\/><style>body\{background:white\}<\/style><script>\s*if\s*\(\s*parent\s*!==\s*window\s*\)\s*parent\.location\.reload\s*\(\s*true\s*\)\s*;\s*<\/script>\s*$/i;
+var WEB_LOCATION_SCRIPT = /^\uFEFF?\s*(?:<html><meta\s+charset=["']utf-8["']\s*\/><style>body\{background:white\}<\/style>)?<script>\s*(?:self|window|parent)\.location(?:\.href)?\s*=\s*(["'])([^"']+)\1\s*;?\s*<\/script>\s*$/i;
+function getWebLocationTarget(body) {
+  return body.match(WEB_LOCATION_SCRIPT)?.[2];
+}
+function isSameOriginAuthRoute(location, requestUrl, action) {
+  if (!location)
+    return false;
+  try {
+    const request = new URL(requestUrl);
+    const target = new URL(location, request);
+    if (target.origin !== request.origin)
+      return false;
+    const pathPattern = action === "login" ? /(?:^|\/)user-login(?:-[^/]*)?\.html$/i : /(?:^|\/)user-deny(?:-[^/]*)?\.html$/i;
+    return pathPattern.test(target.pathname) || target.searchParams.get("m") === "user" && target.searchParams.get("f") === action;
+  } catch {
+    return false;
+  }
+}
+function encodeFormBody(body) {
+  if (body === undefined || body === null)
+    return;
+  if (typeof body !== "object" || Array.isArray(body)) {
+    throw new ZentaoError("E2009", {
+      option: "body",
+      reason: "表单请求体必须是键值对象"
+    });
+  }
+  const form = new URLSearchParams;
+  for (const [key, value] of Object.entries(body)) {
+    if (value === undefined || value === null)
+      continue;
+    form.append(key, String(value));
+  }
+  return form.toString();
+}
+
 class ZentaoClient {
+  serverUrl;
   baseUrl;
   token;
   timeout;
   insecure;
+  refreshToken;
+  refreshInFlight;
   constructor(serverUrl, token, options) {
-    const url = serverUrl.replace(/\/+$/, "");
-    this.baseUrl = `${url}/api.php/v1`;
+    this.serverUrl = serverUrl.replace(/\/+$/, "");
+    this.baseUrl = `${this.serverUrl}/api.php/v1`;
     this.token = token;
     this.timeout = options?.timeout ?? 1e4;
     this.insecure = options?.insecure ?? false;
+    this.refreshToken = options?.refreshToken;
   }
   async request(method, path, options) {
-    let url = `${this.baseUrl}${path}`;
+    const upperMethod = method.toUpperCase();
+    const canReplay = upperMethod === "GET" || upperMethod === "HEAD";
+    if (!canReplay && this.refreshToken) {
+      await this.ensureAuthenticatedBeforeMutation();
+    }
+    const attemptedToken = this.token;
+    try {
+      return await this.requestOnce(method, path, options);
+    } catch (error) {
+      const tokenExpired = error instanceof ZentaoError && error.code === "1004";
+      if (!tokenExpired || !this.refreshToken || !canReplay)
+        throw error;
+      if (this.token === attemptedToken)
+        await this.refreshExpiredToken();
+      return this.requestOnce(method, path, options);
+    }
+  }
+  async ensureAuthenticatedBeforeMutation() {
+    const attemptedToken = this.token;
+    try {
+      await this.requestOnce("GET", "/user");
+    } catch (error) {
+      const tokenExpired = error instanceof ZentaoError && error.code === "1004";
+      if (!tokenExpired)
+        throw error;
+      if (this.token === attemptedToken)
+        await this.refreshExpiredToken();
+    }
+  }
+  async refreshExpiredToken() {
+    if (!this.refreshToken)
+      throw new ZentaoError("E1004");
+    if (!this.refreshInFlight) {
+      this.refreshInFlight = this.refreshToken().then((token) => {
+        if (!token.trim())
+          throw new ZentaoError("E1004");
+        this.token = token;
+        return token;
+      }).finally(() => {
+        this.refreshInFlight = undefined;
+      });
+    }
+    await this.refreshInFlight;
+  }
+  async requestOnce(method, path, options) {
+    const endpointBase = options?.endpointBase ?? "v1";
+    const bodyEncoding = options?.bodyEncoding ?? "json";
+    const responseType = options?.responseType ?? "json";
+    const requestBase = endpointBase === "server" ? this.serverUrl : this.baseUrl;
+    let url = `${requestBase}${path}`;
     if (options?.query) {
       const search = new URLSearchParams;
       for (const [key, value] of Object.entries(options.query)) {
@@ -26027,7 +26119,19 @@ class ZentaoClient {
       }
       const qs = search.toString();
       if (qs)
-        url += `?${qs}`;
+        url += `${url.includes("?") ? "&" : "?"}${qs}`;
+    }
+    const upperMethod = method.toUpperCase();
+    const canSendBody = options?.body !== undefined && options.body !== null && !["GET", "HEAD"].includes(upperMethod);
+    const requestBody = canSendBody ? bodyEncoding === "form" ? encodeFormBody(options?.body) : JSON.stringify(options?.body) : undefined;
+    const contentType = bodyEncoding === "form" ? "application/x-www-form-urlencoded" : "application/json";
+    const headers = {
+      Token: this.token,
+      "Content-Type": contentType
+    };
+    if (responseType === "web-action") {
+      headers.Origin = new URL(this.serverUrl).origin;
+      headers.Referer = `${this.serverUrl}/`;
     }
     const controller = new AbortController;
     const timer = setTimeout(() => controller.abort(), options?.timeout ?? this.timeout);
@@ -26035,15 +26139,32 @@ class ZentaoClient {
       process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
     try {
       const response = await fetch(url, {
-        method: method.toUpperCase(),
-        headers: { Token: this.token, "Content-Type": "application/json" },
-        body: options?.body && !["GET", "HEAD"].includes(method.toUpperCase()) ? JSON.stringify(options.body) : undefined,
+        method: upperMethod,
+        headers,
+        body: requestBody,
+        credentials: "omit",
+        redirect: "manual",
         signal: controller.signal
       });
-      clearTimeout(timer);
-      if (!response.ok)
-        return this.handleHttpError(response);
+      if (!response.ok) {
+        return responseType === "web-action" ? this.handleWebActionHttpError(response, url) : this.handleHttpError(response);
+      }
       const text = await response.text();
+      if (responseType === "web-action") {
+        if (!WEB_ACTION_SUCCESS.test(text)) {
+          const location = getWebLocationTarget(text);
+          if (isSameOriginAuthRoute(location, url, "login"))
+            throw new ZentaoError("E1004");
+          if (isSameOriginAuthRoute(location, url, "deny"))
+            throw new ZentaoError("E2006");
+          throw new ZentaoError("E5003", { url }, {
+            status: response.status,
+            statusText: response.statusText,
+            serverResponse: text.slice(0, 500)
+          });
+        }
+        return { status: "success", responseBody: text };
+      }
       if (!text)
         return {};
       try {
@@ -26057,22 +26178,51 @@ class ZentaoClient {
         });
       }
     } catch (error) {
-      clearTimeout(timer);
       if (error instanceof ZentaoError)
         throw error;
-      if (error instanceof DOMException && error.name === "AbortError")
-        throw new ZentaoError("E5001");
+      if (error instanceof Error && error.name === "AbortError") {
+        throw new ZentaoError(responseType === "web-action" ? "E5003" : "E5001", responseType === "web-action" ? { url } : undefined);
+      }
       const msg = error.message ?? "";
       if (msg.includes("SSL") || msg.includes("TLS") || msg.includes("certificate"))
         throw new ZentaoError("E5002");
-      if (msg.includes("ECONNREFUSED") || msg.includes("ENOTFOUND") || msg.includes("fetch failed")) {
-        throw new ZentaoError("E1002", { url: this.baseUrl });
+      if (msg.includes("ECONNREFUSED") || msg.includes("ENOTFOUND")) {
+        throw new ZentaoError("E1002", { url });
       }
+      if (responseType === "web-action")
+        throw new ZentaoError("E5003", { url });
+      if (msg.includes("fetch failed"))
+        throw new ZentaoError("E1002", { url });
       throw error;
     } finally {
+      clearTimeout(timer);
       if (this.insecure)
         delete process.env.NODE_TLS_REJECT_UNAUTHORIZED;
     }
+  }
+  async handleWebActionHttpError(response, url) {
+    let body = "";
+    try {
+      body = await response.text();
+    } catch {}
+    if (response.status === 401)
+      throw new ZentaoError("E1004");
+    if (response.status === 403)
+      throw new ZentaoError("E2006");
+    if (response.status === 404)
+      throw new ZentaoError("E2002", { object: url });
+    if (response.status >= 300 && response.status < 400) {
+      const location = response.headers.get("location");
+      if (isSameOriginAuthRoute(location, url, "login"))
+        throw new ZentaoError("E1004");
+      if (isSameOriginAuthRoute(location, url, "deny"))
+        throw new ZentaoError("E2006");
+    }
+    throw new ZentaoError("E5003", { url }, {
+      status: response.status,
+      statusText: response.statusText,
+      serverResponse: body.slice(0, 500)
+    });
   }
   async handleHttpError(response) {
     let body;
@@ -26126,12 +26276,13 @@ async function login(serverUrl, account, password, options) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ account, password }),
+      redirect: "manual",
       signal: controller.signal
     });
-    clearTimeout(timer);
     if (!response.ok) {
-      if (response.status === 401 || response.status === 403)
+      if (response.status === 400 || response.status === 401 || response.status === 403) {
         throw new ZentaoError("E1003");
+      }
       throw new ZentaoError("E1002", { url });
     }
     let token;
@@ -26157,10 +26308,9 @@ async function login(serverUrl, account, password, options) {
     } catch {}
     return { token, user };
   } catch (error) {
-    clearTimeout(timer);
     if (error instanceof ZentaoError)
       throw error;
-    if (error instanceof DOMException && error.name === "AbortError")
+    if (error instanceof Error && error.name === "AbortError")
       throw new ZentaoError("E5001");
     const msg = error.message ?? "";
     if (msg.includes("ECONNREFUSED") || msg.includes("ENOTFOUND") || msg.includes("fetch failed")) {
@@ -26168,6 +26318,7 @@ async function login(serverUrl, account, password, options) {
     }
     throw error;
   } finally {
+    clearTimeout(timer);
     if (options?.insecure)
       delete process.env.NODE_TLS_REJECT_UNAUTHORIZED;
   }
@@ -27017,7 +27168,7 @@ function findProfileByKey(key) {
   const data = getConfigData();
   return data.profiles?.find((p) => profileKey(p.account, p.server) === key || p.account === key || `${p.account}@${new URL(p.server).hostname}` === key);
 }
-function saveProfile(profile) {
+function saveProfile(profile, options) {
   const s = getStore();
   const profiles = s.get("profiles") ?? [];
   const idx = profiles.findIndex((p) => p.account === profile.account && p.server === profile.server);
@@ -27026,7 +27177,9 @@ function saveProfile(profile) {
   else
     profiles.push(profile);
   s.set("profiles", profiles);
-  s.set("currentProfile", profileKey(profile.account, profile.server));
+  if (options?.setCurrent !== false) {
+    s.set("currentProfile", profileKey(profile.account, profile.server));
+  }
   enforcePermissions();
 }
 function removeProfile(key) {
@@ -27839,7 +27992,7 @@ var MODULES = [
   {
     name: "bug",
     display: "Bug",
-    description: "Bug管理，支持获取产品下的Bug列表、获取Bug详情、创建Bug、修改Bug、删除Bug、解决Bug、关闭Bug、激活Bug",
+    description: "Bug管理，支持获取产品下的Bug列表、获取Bug详情、创建Bug、修改Bug、删除Bug、解决Bug、关闭Bug、激活Bug、添加Bug备注",
     actions: [
       {
         name: "list",
@@ -27909,7 +28062,39 @@ var MODULES = [
         render: "action"
       },
       { name: "close", type: "action", method: "put", path: "/bugs/{bugID}/close", display: "关闭Bug", resultType: "text", pathParams: { bugID: "Bug ID" }, render: "action" },
-      { name: "activate", type: "action", method: "put", path: "/bugs/{bugID}/activate", display: "激活Bug", resultType: "text", pathParams: { bugID: "Bug ID" }, render: "action" }
+      { name: "activate", type: "action", method: "put", path: "/bugs/{bugID}/activate", display: "激活Bug", resultType: "text", pathParams: { bugID: "Bug ID" }, render: "action" },
+      {
+        name: "comment",
+        type: "action",
+        method: "post",
+        path: "/action-comment-bug-{bugID}.html",
+        endpointBase: "server",
+        bodyEncoding: "form",
+        responseType: "web-action",
+        display: "添加Bug备注",
+        description: "新增纯 Commented 备注，不修改Bug状态、负责人或指派时间",
+        resultType: "object",
+        pathParams: { bugID: "Bug ID" },
+        requestBody: {
+          type: "object",
+          required: true,
+          schema: {
+            type: "object",
+            required: ["comment"],
+            additionalProperties: false,
+            properties: {
+              comment: {
+                type: "string",
+                minLength: 1,
+                not: { enum: ["0"] },
+                description: "非空备注内容",
+                required: true
+              }
+            }
+          }
+        },
+        render: "action"
+      }
     ]
   },
   {
@@ -28570,18 +28755,11 @@ function resolveModuleCommand(module, actionName, opts, args) {
     }
   }
   for (const arg of extraArgs) {
-    const match = arg.match(/^--(\w[\w.-]*)=(.*)$/);
+    const match = arg.match(/^--(\w[\w.-]*)=([\s\S]*)$/);
     if (!match)
       continue;
     const key = match[1];
-    let value = match[2];
-    if (value === "true")
-      value = true;
-    else if (value === "false")
-      value = false;
-    else if (/^\d+$/.test(value))
-      value = Number(value);
-    params[key] = value;
+    params[key] = match[2];
   }
   const rawID = +String(positionalID ?? params.id ?? params[`${module.name}ID`] ?? opts.id);
   const id = Number.isNaN(rawID) ? undefined : rawID;
@@ -28667,12 +28845,44 @@ function resolveModuleCommand(module, actionName, opts, args) {
       return;
     };
     const requiredSet = new Set(schema.required ?? []);
+    if (schema.additionalProperties === false) {
+      const allowed = new Set(Object.keys(schema.properties ?? {}));
+      const unknownKey = Object.keys(data).find((key) => !allowed.has(key));
+      if (unknownKey) {
+        throw new ZentaoError("E2009", {
+          option: unknownKey,
+          reason: "不支持该请求字段"
+        });
+      }
+    }
     Object.keys(schema.properties ?? {}).forEach((key) => {
       const prop = schema.properties[key];
       let value = data[key] ?? params[key] ?? getScopeID(key) ?? prop.defaultValue;
       const required = prop.required ?? requiredSet.has(key);
       if (value === undefined && required) {
         throw new ZentaoError("E2009", { option: key, reason: "必须提供参数值" });
+      }
+      if (prop.minLength !== undefined && value !== undefined) {
+        if (typeof value !== "string") {
+          throw new ZentaoError("E2010", {
+            option: key,
+            type: "string",
+            actualType: typeof value
+          });
+        }
+        const actualLength = value.trim().length;
+        if (actualLength < prop.minLength) {
+          throw new ZentaoError("E2009", {
+            option: key,
+            reason: `长度不得少于 ${prop.minLength} 个非空白字符`
+          });
+        }
+      }
+      if (prop.not?.enum?.some((forbidden) => Object.is(value, forbidden))) {
+        throw new ZentaoError("E2009", {
+          option: key,
+          reason: "该值会被禅道视为空内容"
+        });
       }
       if (prop.type === "number" || prop.type === "integer") {
         const actualType = typeof value;
@@ -28968,6 +29178,46 @@ function convertHtmlFieldsInArray(arr) {
 }
 
 // src/modules/executor.ts
+function normalizeActionActor(value) {
+  const actor = String(value ?? "");
+  const separator = actor.indexOf(":");
+  return separator >= 0 ? actor.slice(separator + 1) : actor;
+}
+function isBugComment(command) {
+  return command.module === "bug" && command.action.name === "comment" && command.action.responseType === "web-action" && command.id !== undefined;
+}
+async function getBugActions(client, bugID) {
+  const response = await client.request("get", `/bugs/${bugID}`);
+  if (!Array.isArray(response.actions)) {
+    throw new ZentaoError("E2008", {
+      url: `/bugs/${bugID}`,
+      status: "200",
+      statusText: "OK",
+      serverResponse: "响应中缺少 actions 数组"
+    });
+  }
+  return response.actions.filter((action) => Boolean(action) && typeof action === "object");
+}
+async function getCurrentActorNames(client) {
+  const response = await client.request("get", "/user");
+  const nestedProfile = response.profile;
+  const profile = nestedProfile && typeof nestedProfile === "object" ? nestedProfile : response;
+  const displayedActor = typeof profile.realname === "string" && profile.realname.length > 0 ? profile.realname : profile.account;
+  if (typeof displayedActor !== "string" || displayedActor.length === 0) {
+    throw new ZentaoError("E2008", {
+      url: "/user",
+      status: "200",
+      statusText: "OK",
+      serverResponse: "响应中缺少当前用户的 account/realname"
+    });
+  }
+  return new Set([normalizeActionActor(displayedActor)]);
+}
+async function findVerifiedBugComment(client, bugID, verification) {
+  const actions = await getBugActions(client, bugID);
+  const candidates = actions.filter((action) => action.id !== undefined && !verification.previousActionIDs.has(String(action.id)) && String(action.action ?? "").toLowerCase() === "commented" && action.comment === verification.expectedComment && verification.expectedActors.has(normalizeActionActor(action.actor)));
+  return candidates.length === 1 ? candidates[0] : undefined;
+}
 function parseFields(fields) {
   const parsed = fields?.split(",").map((field) => field.trim()).filter(Boolean);
   return parsed && parsed.length > 0 ? parsed : undefined;
@@ -28977,10 +29227,54 @@ async function executeModuleCommand(client, module, actionName, args, options, c
   return executeResolvedModuleCommand(client, command, options, config);
 }
 async function executeResolvedModuleCommand(client, command, options, config) {
-  const rawResponse = await client.request(command.action.method, command.path, {
-    query: command.query,
-    body: command.data
-  });
+  let commentVerification;
+  if (isBugComment(command)) {
+    const actions = await getBugActions(client, command.id);
+    const expectedActors = await getCurrentActorNames(client);
+    commentVerification = {
+      previousActionIDs: new Set(actions.map((action) => String(action.id))),
+      expectedComment: command.data?.comment,
+      expectedActors
+    };
+  }
+  let rawResponse;
+  let uncertainPostError;
+  try {
+    rawResponse = await client.request(command.action.method, command.path, {
+      query: command.query,
+      body: command.data,
+      endpointBase: command.action.endpointBase,
+      bodyEncoding: command.action.bodyEncoding,
+      responseType: command.action.responseType
+    });
+  } catch (error) {
+    if (!commentVerification || !(error instanceof ZentaoError) || error.code !== "5003") {
+      throw error;
+    }
+    uncertainPostError = error;
+    rawResponse = {};
+  }
+  if (commentVerification && command.id !== undefined) {
+    let addedComment;
+    try {
+      addedComment = await findVerifiedBugComment(client, command.id, commentVerification);
+    } catch (error) {
+      if (uncertainPostError)
+        throw uncertainPostError;
+      throw new ZentaoError("E2011", undefined, {
+        cause: error.message ?? String(error)
+      });
+    }
+    if (!addedComment) {
+      if (uncertainPostError)
+        throw uncertainPostError;
+      throw new ZentaoError("E2011");
+    }
+    rawResponse = {
+      ...uncertainPostError ? { status: "success", verifiedAfterUncertainResponse: true } : rawResponse,
+      verifiedActionID: addedComment.id
+    };
+  }
   const fields = parseFields(options.pick);
   if (command.action.type === "list") {
     let data2 = extractResult(command.action, rawResponse);
@@ -29018,6 +29312,19 @@ async function executeResolvedModuleCommand(client, command, options, config) {
   const data = extractResult(command.action, rawResponse);
   return { command, data, rawResponse, fields, isList: false };
 }
+// src/modules/renders.ts
+function renderActionResult(result, type, action) {
+  if (typeof result === "object" && result && typeof result.status === "string") {
+    result = result.status;
+  }
+  if (typeof result === "string") {
+    return `${action.display ?? "操作"}${result === "success" ? "成功" : "失败"}`;
+  }
+  return JSON.stringify(result);
+}
+var moduleActionResultRenders = {
+  action: renderActionResult
+};
 // src/modules/helper.ts
 var moduleMap = new Map(MODULES.map((m) => [m.name.toLowerCase(), m]));
 function getModule(name) {
@@ -29027,6 +29334,21 @@ function getModuleNames() {
   return MODULES.map((m) => m.name);
 }
 // src/auth/flow.ts
+function createAuthenticatedClient(profile, options) {
+  const env2 = getEnvCredentials();
+  const envServer = env2.url?.replace(/\/+$/, "");
+  const canRefresh = Boolean(env2.password && env2.account === profile.account && envServer === profile.server);
+  return new ZentaoClient(profile.server, profile.token, {
+    ...options,
+    refreshToken: canRefresh ? async () => {
+      const result = await login(profile.server, profile.account, env2.password, options);
+      const refreshed = buildProfile(profile.server, profile.account, result.token, profile.serverConfig, result.user, profile);
+      Object.assign(profile, refreshed);
+      saveProfile(profile, { setCurrent: false });
+      return result.token;
+    } : undefined
+  });
+}
 async function ensureAuth(options) {
   const currentProfile = getCurrentProfile();
   if (currentProfile?.token) {
@@ -29038,7 +29360,7 @@ async function ensureAuth(options) {
     currentProfile.lastUsedTime = new Date().toISOString();
     saveProfile(currentProfile);
     return {
-      client: new ZentaoClient(currentProfile.server, currentProfile.token, clientOpts),
+      client: createAuthenticatedClient(currentProfile, clientOpts),
       profile: currentProfile
     };
   }
@@ -29050,14 +29372,14 @@ async function ensureAuth(options) {
       const existingProfile = getProfile(env2.account, normalizedServer);
       const profile = buildProfile(env2.url, env2.account, env2.token, undefined, undefined, existingProfile);
       saveProfile(profile);
-      return { client: new ZentaoClient(env2.url, env2.token, clientOpts), profile };
+      return { client: createAuthenticatedClient(profile, clientOpts), profile };
     }
     if (env2.password) {
       const clientOpts = { insecure: options?.insecure, timeout: options?.timeout };
       const result = await login(env2.url, env2.account, env2.password, clientOpts);
       const profile = buildProfile(env2.url, env2.account, result.token, undefined, result.user);
       saveProfile(profile);
-      return { client: new ZentaoClient(env2.url, result.token, clientOpts), profile };
+      return { client: createAuthenticatedClient(profile, clientOpts), profile };
     }
   }
   throw new ZentaoError("E1006");
@@ -29082,7 +29404,7 @@ function splitNumericIds(value) {
   if (ids.length <= 1 || !ids.every((id) => /^\d+$/.test(id))) {
     return;
   }
-  return ids;
+  return [...new Set(ids.map((id) => String(Number(id))))];
 }
 function pickBatchIds(args, options) {
   const optionIds = splitNumericIds(options.id);
@@ -29094,6 +29416,15 @@ function pickBatchIds(args, options) {
     return { ids: positionalIds, args: args.slice(1) };
   }
   return;
+}
+function resolveActionRenderer(action, format) {
+  if (!action.render)
+    return;
+  if (typeof action.render === "function")
+    return action.render;
+  if (typeof action.render === "string")
+    return moduleActionResultRenders[action.render];
+  return action.render[format];
 }
 async function renderModuleExecution(client, command, options, config) {
   const format = options.format ?? config.defaultOutputFormat ?? "markdown";
@@ -29114,6 +29445,15 @@ async function renderModuleExecution(client, command, options, config) {
     if (output2)
       console.log(output2);
     return;
+  }
+  if (format === "markdown") {
+    const renderer = resolveActionRenderer(command.action, format);
+    if (renderer) {
+      const output2 = renderer(execution.data, format, command.action);
+      if (output2)
+        console.log(output2);
+      return;
+    }
   }
   if (command.action.type === "list") {
     const output2 = formatOutput(execution.data, {
@@ -52443,16 +52783,29 @@ function registerModuleTools(server, auth) {
 // src/mcp/server.ts
 function createAuthProvider(options) {
   let client = null;
+  let clientPromise = null;
+  let generation = 0;
   return {
     async getClient() {
       if (client)
         return client;
-      const auth = await ensureAuth(options);
-      client = auth.client;
-      return client;
+      if (!clientPromise) {
+        const requestGeneration = generation;
+        clientPromise = ensureAuth(options).then((auth) => {
+          if (requestGeneration === generation)
+            client = auth.client;
+          return auth.client;
+        }).finally(() => {
+          if (requestGeneration === generation)
+            clientPromise = null;
+        });
+      }
+      return clientPromise;
     },
     resetClient() {
+      generation += 1;
       client = null;
+      clientPromise = null;
     }
   };
 }

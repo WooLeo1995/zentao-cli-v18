@@ -34,12 +34,16 @@ export async function login(
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ account, password }),
+      // Never forward credentials to a redirect target. The configured ZenTao
+      // token endpoint must answer directly.
+      redirect: 'manual',
       signal: controller.signal,
     });
-    clearTimeout(timer);
 
     if (!response.ok) {
-      if (response.status === 401 || response.status === 403) throw new ZentaoError('E1003');
+      if (response.status === 400 || response.status === 401 || response.status === 403) {
+        throw new ZentaoError('E1003');
+      }
       throw new ZentaoError('E1002', { url });
     }
 
@@ -69,15 +73,15 @@ export async function login(
 
     return { token, user };
   } catch (error) {
-    clearTimeout(timer);
     if (error instanceof ZentaoError) throw error;
-    if (error instanceof DOMException && error.name === 'AbortError') throw new ZentaoError('E5001');
+    if (error instanceof Error && error.name === 'AbortError') throw new ZentaoError('E5001');
     const msg = (error as Error).message ?? '';
     if (msg.includes('ECONNREFUSED') || msg.includes('ENOTFOUND') || msg.includes('fetch failed')) {
       throw new ZentaoError('E1002', { url });
     }
     throw error;
   } finally {
+    clearTimeout(timer);
     if (options?.insecure) delete process.env.NODE_TLS_REJECT_UNAUTHORIZED;
   }
 }

@@ -10,18 +10,31 @@ export interface AuthProvider {
   resetClient(): void;
 }
 
-function createAuthProvider(options?: { insecure?: boolean; timeout?: number }): AuthProvider {
+export function createAuthProvider(options?: { insecure?: boolean; timeout?: number }): AuthProvider {
   let client: ZentaoClient | null = null;
+  let clientPromise: Promise<ZentaoClient> | null = null;
+  let generation = 0;
 
   return {
     async getClient(): Promise<ZentaoClient> {
       if (client) return client;
-      const auth = await ensureAuth(options);
-      client = auth.client;
-      return client;
+      if (!clientPromise) {
+        const requestGeneration = generation;
+        clientPromise = ensureAuth(options)
+          .then((auth) => {
+            if (requestGeneration === generation) client = auth.client;
+            return auth.client;
+          })
+          .finally(() => {
+            if (requestGeneration === generation) clientPromise = null;
+          });
+      }
+      return clientPromise;
     },
     resetClient(): void {
+      generation += 1;
       client = null;
+      clientPromise = null;
     },
   };
 }

@@ -72,7 +72,7 @@ zentao login -s http://zentao.example.com/zentao -u admin -p 123456
 | project | 项目 | CRUD |
 | execution | 执行/迭代 | CRUD |
 | story | 需求 | CRUD |
-| bug | Bug | CRUD + resolve / close / activate |
+| bug | Bug | CRUD + resolve / close / activate / comment |
 | task | 任务 | CRUD + finish / close |
 | testcase | 测试用例 | CRUD |
 | testtask | 测试单 | CRU（需指定所属范围） |
@@ -178,11 +178,12 @@ zentao product --pick=id,name,code
 zentao bug --product=2 --pick=id,title,status --filter='status:active'
 ```
 
-### 创建并解决 Bug
+### 创建、解决并添加 Bug 备注
 
 ```bash
 zentao bug create --product=1 --title="Bug标题" --severity=2 --pri=2 --type=codeerror --openedBuild=trunk
 zentao bug resolve 42 --resolution=fixed
+zentao bug comment 42 --comment="已补充复现日志"
 ```
 
 ### 创建并完成任务
@@ -212,6 +213,7 @@ zentao help              # 查看所有命令
 | 解决 Bug | `zentao bug resolve <id>` |
 | 关闭 Bug | `zentao bug close <id>` |
 | 激活 Bug | `zentao bug activate <id>` |
+| 给 Bug 添加备注 | `zentao bug comment <id> --comment="<非空内容>"` |
 | 创建需求 | `zentao story create ...` |
 | 创建/完成/关闭任务 | `zentao task create/finish/close ...` |
 | 测试用例 | `zentao testcase ...` |
@@ -235,7 +237,9 @@ zentao help              # 查看所有命令
 | E2002 | 对象不存在 | 检查 ID 是否正确 |
 | E2003 | 缺少必要参数 | 执行 `zentao <module> help` 查看操作参数 |
 | E2006 | 无权限 | 检查账号权限 |
+| E2011 | 评论返回成功页但写后确认失败 | 先检查 Bug 操作历史，勿直接重试 |
 | E5001 | 请求超时 | 检查网络或禅道服务状态 |
+| E5003 | 写操作传输中断或超时、结果未知 | 先检查操作结果，勿直接重试 |
 
 ## 注意事项
 
